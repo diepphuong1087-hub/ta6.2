@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: My New School Review</title>
+    <!-- Google Fonts for friendly, rounded typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color Palette */
+            --primary: #004080;      /* Dark Blue */
+            --primary-light: #0059b3;
+            --accent-gold: #D4AF37;  /* Dark Gold/Mustard */
+            --accent-gold-hover: #e6c24d;
+            --accent-pink: #E6007E;  /* Dark Pink/Magenta */
+            --success: #2ECC71;      /* Green for correct answers */
+            --bg-color: #F0F8FF;     /* Light Sky Blue background */
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --gray: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Baloo 2', 'Quicksand', sans-serif;
+            user-select: none; /* Prevent text selection for better app feel */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, rgba(240,248,255,1) 100%);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background-color: var(--accent-pink);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            line-height: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            max-width: 1200px;
+            margin: 20px auto;
+            width: 100%;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        /* Sidebar */
+        aside {
+            flex: 0 0 250px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        aside h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed var(--gray);
+            padding-bottom: 10px;
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 var(--primary-light);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--primary-light);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-gold);
+            box-shadow: 0 4px 0 #b3912a;
+            color: var(--primary);
+        }
+
+        /* Content Area */
+        main {
+            flex: 1;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 0 var(--primary-light);
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-color);
+            border-radius: 15px;
+            border: 2px solid var(--gray);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .reading-text {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-gold);
+            margin-bottom: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Multiple Choice Styles */
+        .mc-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .mc-option {
+            background: var(--white);
+            border: 2px solid var(--primary);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .mc-option:hover {
+            background: var(--bg-color);
+        }
+
+        .mc-option.selected {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary);
+        }
+
+        .mc-option.correct { background: var(--success); border-color: var(--success); color: white; }
+        .mc-option.incorrect { background: var(--accent-pink); border-color: var(--accent-pink); color: white; }
+
+        /* Matching Styles */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .match-col { display: flex; flex-direction: column; gap: 10px; }
+        .match-item {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: 3px solid transparent;
+        }
+        .match-item.selected { border-color: var(--accent-gold); transform: scale(1.05); }
+        .match-item.matched { background: var(--success); opacity: 0.8; cursor: default; }
+        .match-item.error { animation: shake 0.4s; background: var(--accent-pink); }
+
+        /* Fill in / Tap to Fill Styles */
+        .fill-text { font-size: 1.3rem; line-height: 2; font-family: 'Quicksand', sans-serif;}
+        .drop-zone {
+            display: inline-block;
+            min-width: 100px;
+            height: 35px;
+            border-bottom: 3px dashed var(--primary);
+            margin: 0 10px;
+            text-align: center;
+            vertical-align: middle;
+            color: var(--accent-pink);
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(255,255,255,0.5);
+            border-radius: 5px;
+        }
+        .drop-zone.filled { border-bottom-style: solid; border-color: var(--success); color: var(--primary);}
+        .word-bank {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .draggable-word {
+            background: var(--accent-gold);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #b3912a;
+        }
+        .draggable-word:active { transform: translateY(3px); box-shadow: none; }
+        .draggable-word.selected { outline: 3px solid var(--accent-pink); }
+        .draggable-word.used { opacity: 0.5; cursor: default; }
+        
+        .input-blank {
+            border: none;
+            border-bottom: 3px solid var(--primary);
+            background: transparent;
+            font-size: 1.2rem;
+            font-family: inherit;
+            color: var(--accent-pink);
+            font-weight: bold;
+            text-align: center;
+            width: 80px;
+            outline: none;
+        }
+
+        /* Footer / Controls */
+        footer {
+            margin-top: auto;
+            background: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 -4px 6px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-check { background: var(--accent-pink); color: white; box-shadow: 0 4px 0 #a30059; }
+        .btn-check:hover { background: #ff1a92; transform: translateY(2px); box-shadow: 0 2px 0 #a30059; }
+        
+        .btn-nav { background: var(--accent-gold); color: var(--primary); box-shadow: 0 4px 0 #b3912a; }
+        .btn-nav:hover { background: #e6c24d; transform: translateY(2px); box-shadow: 0 2px 0 #b3912a; }
+        
+        .btn-nav:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            aside { flex: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 15px; }
+            .nav-btn { flex: 1 1 45%; font-size: 1rem; padding: 10px; }
+            .mc-options { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 10px; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .nav-btn { flex: 1 1 100%; }
+            .logo-title h1 { font-size: 1.4rem; }
+            footer { padding: 15px; gap: 10px;}
+            .control-btn { width: 100%; font-size: 1.1rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-title">
+            <div class="logo-icon">🏫</div>
+            <h1>English 6: My New School</h1>
+        </div>
+        <div class="progress-container">
+            <span>PROGRESS: <span id="progress-text">0/4</span></span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside id="sidebar">
+            <h2>SECTIONS</h2>
+            <!-- Buttons generated by JS -->
+        </aside>
+
+        <main id="content">
+            <!-- Content generated by JS -->
+        </main>
+    </div>
+
+    <footer>
+        <button class="control-btn btn-nav" id="btn-prev" onclick="changeSection(-1)">Previous</button>
+        <button class="control-btn btn-check" id="btn-check" onclick="checkAnswers()">Check Answers</button>
+        <button class="control-btn btn-nav" id="btn-next" onclick="changeSection(1)">Next</button>
+    </footer>
+
+    <script>
+        // --- DATA STRUCTURE ---
+        const quizData = [
+            {
+                id: "vocab",
+                title: "VOCAB: SCHOOL ITEMS & ACTIVITIES",
+                questions: [
+                    {
+                        id: "v1",
+                        type: "mcq",
+                        question: "What do you use to draw a circle?",
+                        options: [
+                            { text: "A. A compass", isCorrect: true },
+                            { text: "B. A calculator", isCorrect: false },
+                            { text: "C. A rubber", isCorrect: false },
+                            { text: "D. A pencil case", isCorrect: false }
+                        ]
+                    },
+                    {
+                        id: "v2",
+                        type: "match",
+                        question: "Match the pictures with the correct words:",
+                        left: ["🎒", "📏", "✏️", "🚲"],
+                        right: ["pencil", "bicycle", "school bag", "ruler"],
+                        pairs: { "🎒": "school bag", "📏": "ruler", "✏️": "pencil", "🚲": "bicycle" },
+                        isImageMatch: true
+                    },
+                    {
+                        id: "v3",
+                        type: "match",
+                        question: "Tap a word on the left, then tap its match on the right:",
+                        left: ["play", "do", "have", "study"],
+                        right: ["homework", "English", "football", "school lunch"],
+                        pairs: { "play": "football", "do": "homework", "have": "school lunch", "study": "English" }
+                    }
+                ]
+            },
+            {
+                id: "pronun",
+                title: "PRONUNCIATION: /ɑː/ vs /ʌ/",
+                questions: [
+                    {
+                        id: "p1",
+                        type: "mcq",
+                        question: "Which word has the underlined part pronounced as /ʌ/?",
+                        options: [
+                            { text: "A. sm_a_rt", isCorrect: false },
+                            { text: "B. c_o_mpass", isCorrect: true },
+                            { text: "C. cl_a_ss", isCorrect: false },
+                            { text: "D. _a_rt", isCorrect: false }
+                        ]
+                    },
+                    {
+                        id: "p2",
+                        type: "mcq",
+                        question: "Which word has the underlined part pronounced as /ɑː/?",
+                        options: [
+                            { text: "A. s_u_bject", isCorrect: false },
+                            { text: "B. st_u_dy", isCorrect: false },
+                            { text: "C. f_a_st", isCorrect: true },
+                            { text: "D. l_u_nch", isCorrect: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "grammar",
+                title: "GRAMMAR: PRESENT SIMPLE",
+                questions: [
+                    {
+                        id: "g1",
+                        type: "fill",
+                        question: "Type the correct form of the verbs in brackets:",
+                        sentences: [
+                            { text: "Duy (have) ", answer: "has", after: " a large playground in his school." },
+                            { text: "Vy and Phong often (ride) ", answer: "ride", after: " their bicycles to school." },
+                            { text: "My new school (not be) ", answer: "isn't", answer2: "is not", after: " in the centre of the village." }
+                        ]
+                    },
+                    {
+                        id: "g2",
+                        type: "tap-fill",
+                        question: "Tap a yellow word, then tap the blank line to fill it in:",
+                        bank: ["always", "usually", "never", "sometimes"],
+                        sentences: [
+                            { text: "Students ", id: "tf1", answer: "always", after: " look smart in their uniforms." },
+                            { text: "Tom ", id: "tf2", answer: "usually", after: " takes the bus to school." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "reading",
+                title: "READING & COMMUNICATION",
+                questions: [
+                    {
+                        id: "r1",
+                        type: "reading-mcq",
+                        question: "Read the text and answer the questions:",
+                        text: "Sunrise is a boarding school in Sydney. Students study and live there. About 1,200 boys and girls go to Sunrise. They study subjects like maths, science and English.",
+                        subQs: [
+                            {
+                                q: "Where is Sunrise school?",
+                                options: [
+                                    { text: "In Bac Giang", isCorrect: false },
+                                    { text: "In Sydney", isCorrect: true },
+                                    { text: "In London", isCorrect: false }
+                                ]
+                            },
+                            {
+                                q: "Do students live at Sunrise school?",
+                                options: [
+                                    { text: "Yes, they do.", isCorrect: true },
+                                    { text: "No, they don't.", isCorrect: false }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // --- APP STATE ---
+        let currentSectionIndex = 0;
+        let userState = {}; // Stores user answers
+        let completedSections = new Set();
+
+        // --- INITIALIZATION ---
+        function initApp() {
+            renderSidebar();
+            loadSection(currentSectionIndex);
+        }
+
+        function renderSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            // Keep the H2, remove old buttons
+            sidebar.innerHTML = '<h2>SECTIONS</h2>'; 
+            
+            quizData.forEach((section, index) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn ${index === currentSectionIndex ? 'active' : ''}`;
+                btn.innerText = section.title.split(':')[0]; // Short title
+                btn.onclick = () => loadSection(index);
+                sidebar.appendChild(btn);
+            });
+        }
+
+        // --- RENDER LOGIC ---
+        function loadSection(index) {
+            currentSectionIndex = index;
+            renderSidebar(); // Update active button
+            updateFooterButtons();
+            
+            const section = quizData[index];
+            const contentDiv = document.getElementById('content');
+            
+            let html = `<div class="section-header">${section.title}</div>`;
+            
+            section.questions.forEach((q, qIndex) => {
+                html += `<div class="question-block" id="q-block-${q.id}">`;
+                html += `<div class="question-text">${qIndex + 1}. ${q.question}</div>`;
+                
+                // Render based on question type
+                if (q.type === 'mcq') html += renderMCQ(q);
+                else if (q.type === 'match') html += renderMatch(q);
+                else if (q.type === 'fill') html += renderFill(q);
+                else if (q.type === 'tap-fill') html += renderTapFill(q);
+                else if (q.type === 'reading-mcq') html += renderReadingMCQ(q);
+                
+                html += `</div>`;
+            });
+            
+            contentDiv.innerHTML = html;
+
+            // Re-attach state/listeners
+            restoreState(section);
+        }
+
+        function updateFooterButtons() {
+            document.getElementById('btn-prev').disabled = currentSectionIndex === 0;
+            document.getElementById('btn-next').disabled = currentSectionIndex === quizData.length - 1;
+        }
+
+        // --- RENDER HELPERS ---
+        function renderMCQ(q, subId = "") {
+            let html = `<div class="mc-options">`;
+            q.options.forEach((opt, i) => {
+                const key = subId !== "" ? `${q.id}_${subId}` : q.id;
+                html += `<div class="mc-option" onclick="selectMCQ('${key}', ${i}, this)">${opt.text}</div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderReadingMCQ(q) {
+            let html = `<div class="reading-text">"${q.text}"</div>`;
+            q.subQs.forEach((subQ, index) => {
+                html += `<div style="margin-top: 15px;"><strong>Q${index+1}:</strong> ${subQ.q}</div>`;
+                html += renderMCQ(subQ, index);
+            });
+            return html;
+        }
+
+        function renderMatch(q) {
+            let html = `<div class="matching-container">`;
+            html += `<div class="match-col" id="${q.id}-left">`;
+            q.left.forEach(item => {
+                let display = q.isImageMatch ? `<span style="font-size: 2.5rem; line-height: 1;">${item}</span>` : item;
+                html += `<div class="match-item" data-val="${item}" onclick="handleMatchSelect('${q.id}', 'left', '${item}', this)">${display}</div>`;
+            });
+            html += `</div><div class="match-col" id="${q.id}-right">`;
+            q.right.forEach(item => {
+                html += `<div class="match-item" data-val="${item}" onclick="handleMatchSelect('${q.id}', 'right', '${item}', this)">${item}</div>`;
+            });
+            html += `</div></div>`;
+            return html;
+        }
+
+        function renderFill(q) {
+            let html = `<div class="fill-text">`;
+            q.sentences.forEach((s, i) => {
+                html += `<div>${s.text} <input type="text" class="input-blank" id="${q.id}_${i}" onchange="saveInput('${q.id}_${i}', this.value)" autocomplete="off"> ${s.after}</div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderTapFill(q) {
+            let html = `<div class="word-bank" id="bank-${q.id}">`;
+            q.bank.forEach(w => html += `<span class="draggable-word" onclick="selectDragWord('${q.id}', '${w}', this)">${w}</span>`);
+            html += `</div><div class="fill-text" style="margin-top:20px;">`;
+            q.sentences.forEach(s => {
+                html += `<div>${s.text} <span class="drop-zone" id="drop-${s.id}" onclick="dropWord('${s.id}')">___</span> ${s.after}</div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        // --- INTERACTION LOGIC ---
+        
+        // MCQ
+        function selectMCQ(qId, optIndex, el) {
+            if(!userState[qId]) userState[qId] = {};
+            userState[qId].selected = optIndex;
+            
+            // UI Update
+            const parent = el.parentElement;
+            Array.from(parent.children).forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        // Input
+        function saveInput(id, val) {
+            userState[id] = val.trim().toLowerCase();
+        }
+
+        // Matching State
+        let activeMatch = { qId: null, side: null, val: null, el: null };
+        function handleMatchSelect(qId, side, val, el) {
+            if(el.classList.contains('matched')) return;
+
+            if (!userState[qId]) userState[qId] = { matches: {} };
+
+            // If nothing selected or selecting same side, set as active
+            if (!activeMatch.side || activeMatch.side === side || activeMatch.qId !== qId) {
+                if(activeMatch.el) activeMatch.el.classList.remove('selected');
+                activeMatch = { qId, side, val, el };
+                el.classList.add('selected');
+            } 
+            // If selecting opposite side, make a match!
+            else {
+                let leftVal = activeMatch.side === 'left' ? activeMatch.val : val;
+                let rightVal = activeMatch.side === 'right' ? activeMatch.val : val;
+                let leftEl = activeMatch.side === 'left' ? activeMatch.el : el;
+                let rightEl = activeMatch.side === 'right' ? activeMatch.el : el;
+
+                // Check against correct pairs defined in data to provide instant feedback or delay it. 
+                // Let's delay verification until "Check Answers" for a real quiz feel, but link visually.
+                // For simplicity in UI, if they click two, we just link them visually by hiding right side from options.
+                
+                userState[qId].matches[leftVal] = rightVal;
+                leftEl.classList.add('matched'); leftEl.classList.remove('selected');
+                rightEl.classList.add('matched'); rightEl.classList.remove('selected');
+                
+                // Add tiny label
+                leftEl.innerHTML += ` <span style="font-size:0.8em; opacity:0.8">➔ ${rightVal}</span>`;
+                rightEl.style.display = 'none'; // Hide right side to simplify UI
+
+                activeMatch = { qId: null, side: null, val: null, el: null };
+            }
+        }
+
+        // Tap & Fill
+        let activeDragWord = { qId: null, val: null, el: null };
+        function selectDragWord(qId, word, el) {
+            if(el.classList.contains('used')) return;
+            if(activeDragWord.el) activeDragWord.el.classList.remove('selected');
+            activeDragWord = { qId, val: word, el };
+            el.classList.add('selected');
+        }
+        function dropWord(dropId) {
+            if(activeDragWord.val) {
+                const dropZone = document.getElementById(`drop-${dropId}`);
+                dropZone.innerText = activeDragWord.val;
+                dropZone.classList.add('filled');
+                
+                activeDragWord.el.classList.add('used');
+                activeDragWord.el.classList.remove('selected');
+                
+                userState[dropId] = activeDragWord.val;
+                activeDragWord = { qId: null, val: null, el: null };
+            }
+        }
+
+        // --- RESTORE STATE (If user navigates back) ---
+        function restoreState(section) {
+            // Very basic restore for inputs and MCQs to keep UX smooth
+            section.questions.forEach(q => {
+                if(q.type === 'mcq' && userState[q.id]) {
+                    const block = document.getElementById(`q-block-${q.id}`);
+                    const opts = block.querySelectorAll('.mc-option');
+                    if(opts[userState[q.id].selected]) opts[userState[q.id].selected].classList.add('selected');
+                }
+                if(q.type === 'fill') {
+                    q.sentences.forEach((s, i) => {
+                        const id = `${q.id}_${i}`;
+                        if(userState[id]) document.getElementById(id).value = userState[id];
+                    });
+                }
+                if(q.type === 'reading-mcq') {
+                    q.subQs.forEach((sq, i) => {
+                        const id = `${q.id}_${i}`;
+                        if(userState[id]) {
+                            const opts = document.getElementById(`q-block-${q.id}`).querySelectorAll('.mc-options')[i].children;
+                            opts[userState[id].selected].classList.add('selected');
+                        }
+                    });
+                }
+            });
+        }
+
+        // --- CHECKING ANSWERS ---
+        function checkAnswers() {
+            const section = quizData[currentSectionIndex];
+            let allCorrect = true;
+
+            section.questions.forEach(q => {
+                if (q.type === 'mcq') {
+                    const state = userState[q.id];
+                    const opts = document.getElementById(`q-block-${q.id}`).querySelectorAll('.mc-option');
+                    let correctIdx = q.options.findIndex(o => o.isCorrect);
+                    
+                    opts.forEach(opt => { opt.classList.remove('correct', 'incorrect'); });
+                    opts[correctIdx].classList.add('correct'); // Show correct
+
+                    if (state && state.selected !== correctIdx) {
+                        opts[state.selected].classList.add('incorrect');
+                        allCorrect = false;
+                    } else if (!state) { allCorrect = false; }
+                }
+                
+                else if (q.type === 'reading-mcq') {
+                    q.subQs.forEach((sq, i) => {
+                        const id = `${q.id}_${i}`;
+                        const state = userState[id];
+                        const optsContainers = document.getElementById(`q-block-${q.id}`).querySelectorAll('.mc-options');
+                        const opts = optsContainers[i].querySelectorAll('.mc-option');
+                        let correctIdx = sq.options.findIndex(o => o.isCorrect);
+                        
+                        opts.forEach(opt => { opt.classList.remove('correct', 'incorrect'); });
+                        opts[correctIdx].classList.add('correct');
+
+                        if (state && state.selected !== correctIdx) {
+                            opts[state.selected].classList.add('incorrect');
+                            allCorrect = false;
+                        } else if (!state) { allCorrect = false; }
+                    });
+                }
+
+                else if (q.type === 'match') {
+                    const state = userState[q.id];
+                    const leftCol = document.getElementById(`${q.id}-left`);
+                    if(state && state.matches) {
+                        Array.from(leftCol.children).forEach(el => {
+                            const key = el.getAttribute('data-val');
+                            const userMatch = state.matches[key];
+                            if(userMatch === q.pairs[key]) {
+                                el.style.backgroundColor = 'var(--success)';
+                            } else {
+                                el.style.backgroundColor = 'var(--accent-pink)';
+                                allCorrect = false;
+                            }
+                        });
+                    } else { allCorrect = false; }
+                }
+
+                else if (q.type === 'fill') {
+                    q.sentences.forEach((s, i) => {
+                        const id = `${q.id}_${i}`;
+                        const el = document.getElementById(id);
+                        const val = (userState[id] || "").toLowerCase();
+                        if (val === s.answer || (s.answer2 && val === s.answer2)) {
+                            el.style.borderColor = 'var(--success)';
+                            el.style.color = 'var(--success)';
+                        } else {
+                            el.style.borderColor = 'var(--accent-pink)';
+                            el.style.color = 'var(--accent-pink)';
+                            el.value = val ? `${val} (${s.answer})` : `(${s.answer})`; // Show correct answer
+                            allCorrect = false;
+                        }
+                    });
+                }
+
+                else if (q.type === 'tap-fill') {
+                    q.sentences.forEach(s => {
+                        const el = document.getElementById(`drop-${s.id}`);
+                        const val = userState[s.id];
+                        if(val === s.answer) {
+                            el.style.borderColor = 'var(--success)';
+                            el.style.color = 'var(--success)';
+                        } else {
+                            el.style.borderColor = 'var(--accent-pink)';
+                            el.style.color = 'var(--accent-pink)';
+                            el.innerText = `${val || '___'} ➔ ${s.answer}`;
+                            allCorrect = false;
+                        }
+                    });
+                }
+            });
+
+            if (allCorrect) {
+                completedSections.add(currentSectionIndex);
+                updateProgress();
+            }
+            
+            // Change button to visually indicate check done
+            const checkBtn = document.getElementById('btn-check');
+            checkBtn.innerText = "Checked!";
+            setTimeout(() => checkBtn.innerText = "Check Answers", 2000);
+        }
+
+        // --- NAVIGATION ---
+        function changeSection(step) {
+            let newIndex = currentSectionIndex + step;
+            if (newIndex >= 0 && newIndex < quizData.length) {
+                loadSection(newIndex);
+            }
+        }
+
+        function updateProgress() {
+            const count = completedSections.size;
+            const total = quizData.length;
+            document.getElementById('progress-text').innerText = `${count}/${total}`;
+            
+            // Add a little celebration if all completed
+            if(count === total) {
+                setTimeout(() => alert("🎉 Congratulations! You have successfully reviewed Unit 1: My New School!"), 500);
+            }
+        }
+
+        // Start App
+        window.onload = initApp;
+
+    </script>
+</body>
+</html>
